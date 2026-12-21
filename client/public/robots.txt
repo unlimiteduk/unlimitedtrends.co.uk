@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unlimitedtrends.co.uk/sitemap.xml

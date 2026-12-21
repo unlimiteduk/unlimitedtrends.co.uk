@@ -9,6 +9,7 @@
     "start": "NODE_ENV=production node dist/index.js",
     "preview": "vite preview --host",
     "check": "tsc --noEmit",
+    "lint": "prettier --check client/src/App.tsx client/src/index.css client/src/lib/company.ts client/src/pages/Home.tsx client/src/pages/Privacy.tsx client/src/pages/NotFound.tsx client/src/components/EnquiryForm.tsx client/src/components/PageShell.tsx client/src/components/SiteHeader.tsx client/src/components/SiteFooter.tsx client/src/components/BrandMark.tsx client/src/components/ErrorBoundary.tsx client/index.html",
     "format": "prettier --write ."
   },
   "dependencies": {
