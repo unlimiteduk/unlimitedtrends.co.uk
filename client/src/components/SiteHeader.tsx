@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
+import { BrandMark } from "@/components/BrandMark";
 import { COMPANY, NAV_LINKS } from "@/lib/company";
 
 export function SiteHeader() {
@@ -26,12 +27,10 @@ export function SiteHeader() {
           className="brand"
           aria-label={`${COMPANY.legalName} home`}
         >
-          <span className="brand-mark" aria-hidden="true">
-            UT
-          </span>
+          <BrandMark className="brand-mark" />
           <span className="brand-text">
-            <strong>Unlimited Trends Ltd</strong>
-            <em>UK electronics purchasing</em>
+            <strong>Unlimited Trends</strong>
+            <em>LTD</em>
           </span>
         </Link>
 

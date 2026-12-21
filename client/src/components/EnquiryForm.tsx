@@ -1,12 +1,12 @@
 import { FileText, Upload } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { DragEvent, FormEvent, useRef, useState } from "react";
 import { COMPANY } from "@/lib/company";
 
 const ENQUIRY_TYPES = [
-  "Sell Stock",
-  "Ongoing Trade Partnership",
-  "Buy Trade Stock",
-  "Diagnostics & Repairs",
+  { value: "Sell Stock", label: "Sell Stock" },
+  { value: "Ongoing Trade Partnership", label: "Trade Partnership" },
+  { value: "Buy Trade Stock", label: "Buy Stock" },
+  { value: "Diagnostics & Repairs", label: "Repairs" },
 ] as const;
 
 const VOLUMES = ["<50", "50–200", "200–500", "500+"] as const;
@@ -16,9 +16,28 @@ const ACCEPTED_FILES = ".pdf,.csv,.xlsx,.xls,.doc,.docx,.jpg,.jpeg,.png,.webp";
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function EnquiryForm() {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [enquiryType, setEnquiryType] = useState<string>(
+    ENQUIRY_TYPES[0].value,
+  );
   const [fileName, setFileName] = useState("");
+  const [dragging, setDragging] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+
+  const assignFile = (file?: File) => {
+    if (!file || !fileRef.current) return;
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    fileRef.current.files = transfer.files;
+    setFileName(file.name);
+  };
+
+  const onDrop = (event: DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    setDragging(false);
+    assignFile(event.dataTransfer.files[0]);
+  };
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -43,6 +62,7 @@ export function EnquiryForm() {
 
       setStatus("success");
       form.reset();
+      setEnquiryType(ENQUIRY_TYPES[0].value);
       setFileName("");
     } catch {
       setStatus("error");
@@ -53,23 +73,33 @@ export function EnquiryForm() {
   };
 
   return (
-    <form className="enquiry-form" onSubmit={onSubmit} noValidate={false}>
+    <form className="enquiry-form" onSubmit={onSubmit}>
       <input
         type="hidden"
         name="_subject"
         value="Trade enquiry — Unlimited Trends Ltd"
       />
+      <input type="hidden" name="enquiry_type" value={enquiryType} />
+
+      <fieldset className="type-pills">
+        <legend>Enquiry type</legend>
+        <div className="pill-row" role="radiogroup" aria-label="Enquiry type">
+          {ENQUIRY_TYPES.map((type) => (
+            <button
+              key={type.value}
+              type="button"
+              role="radio"
+              aria-checked={enquiryType === type.value}
+              className={enquiryType === type.value ? "is-active" : ""}
+              onClick={() => setEnquiryType(type.value)}
+            >
+              {type.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
       <div className="form-grid">
-        <label className="field field-wide">
-          <span>Enquiry type</span>
-          <select name="enquiry_type" required defaultValue="Sell Stock">
-            {ENQUIRY_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
-        </label>
         <label className="field">
           <span>Name</span>
           <input name="name" type="text" autoComplete="name" required />
@@ -128,6 +158,7 @@ export function EnquiryForm() {
 
       <div className="file-field">
         <input
+          ref={fileRef}
           id="stock-list"
           name="attachment"
           type="file"
@@ -136,13 +167,22 @@ export function EnquiryForm() {
             setFileName(event.target.files?.[0]?.name ?? "");
           }}
         />
-        <label htmlFor="stock-list" className="file-label">
+        <label
+          htmlFor="stock-list"
+          className={`file-label ${dragging ? "is-dragging" : ""}`}
+          onDragOver={(event) => {
+            event.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={onDrop}
+        >
           {fileName ? <FileText size={18} /> : <Upload size={18} />}
           <span>
             <strong>
-              {fileName ? fileName : "Attach a stock list (optional)"}
+              {fileName ? fileName : "Drop a stock list here or browse"}
             </strong>
-            <em>PDF, Excel, CSV, Word, JPG, PNG or WebP</em>
+            <em>PDF, Excel, CSV, Word, JPG, PNG or WebP · optional</em>
           </span>
         </label>
       </div>

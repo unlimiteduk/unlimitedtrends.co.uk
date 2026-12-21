@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { BrandMark } from "@/components/BrandMark";
 import { COMPANY } from "@/lib/company";
 
 export function SiteFooter() {
@@ -6,7 +7,10 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <p className="footer-brand">{COMPANY.legalName}</p>
+          <div className="footer-brand">
+            <BrandMark className="brand-mark" />
+            <p>{COMPANY.legalName}</p>
+          </div>
           <p>
             UK B2B Apple and electronics wholesale purchasing, bulk stock
             acquisition, ongoing trade supply partnerships, and diagnostics and
@@ -18,7 +22,7 @@ export function SiteFooter() {
           <p>
             <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
           </p>
-          <p>{COMPANY.addressFull}</p>
+          <p>{COMPANY.addressLine}</p>
         </div>
         <div>
           <p className="footer-label">Company</p>

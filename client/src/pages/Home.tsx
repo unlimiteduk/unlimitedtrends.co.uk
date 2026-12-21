@@ -1,3 +1,11 @@
+import {
+  BadgeCheck,
+  ClipboardCheck,
+  FileCheck2,
+  Landmark,
+  ShieldCheck,
+  Truck,
+} from "lucide-react";
 import { useState } from "react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { PageShell } from "@/components/PageShell";
@@ -72,40 +80,53 @@ const categories = [
   },
 ] as const;
 
+const conditions = [
+  "Grades A–D",
+  "Untested",
+  "Faulty / BER",
+  "Working",
+] as const;
+
 const standards = [
   {
+    icon: FileCheck2,
     title: "Written offers before commitment",
     copy: "We issue a written, model-by-model valuation before you commit stock. Price, condition assumptions and settlement terms are set out for review.",
   },
   {
-    title: "Transparent condition assessment",
+    icon: ClipboardCheck,
+    title: "Transparent grading",
     copy: "Working, graded, untested and faulty units are assessed against the information you provide. Differences found later are raised before settlement is completed.",
   },
   {
-    title: "Coordinated UK collection",
-    copy: "Once an offer is accepted, collection is arranged against the agreed list, location and timing. You know how the stock will move before it leaves your site.",
+    icon: Truck,
+    title: "UK collection",
+    copy: "Once an offer is accepted, collection is arranged against the agreed list, location and timing.",
   },
   {
-    title: "Prompt BACS settlement",
+    icon: Landmark,
+    title: "Prompt BACS",
     copy: "Payment is made by BACS in line with the accepted written offer, after the agreed checks on the collected stock.",
   },
   {
-    title: "NDA and data erasure support",
-    copy: "Mutual NDA documentation and data erasure records are available on request. Ask before sharing confidential manifests or customer device information.",
+    icon: ShieldCheck,
+    title: "NDA & data erasure available",
+    copy: "Mutual NDA documentation and data erasure records are available on request, before confidential manifests are shared.",
   },
   {
+    icon: BadgeCheck,
     title: "Repeat trade accounts",
-    copy: "Suppliers with ongoing volume can open a continuing trade conversation covering models, grades, collection cadence and settlement expectations.",
+    copy: "Suppliers with ongoing volume can open a continuing trade conversation covering models, grades, collection cadence and settlement.",
   },
 ];
 
 const partners = [
   {
-    title: "ITAD & recyclers",
+    title: "ITAD & Recyclers",
     copy: "Asset disposition firms and recyclers with graded, untested or mixed Apple and laptop stock requiring a clear wholesale outlet.",
   },
   {
-    title: "Corporate IT departments",
+    title: "Corporate IT",
     copy: "Internal IT teams releasing refresh stock, lease returns or surplus devices that need a documented buyer and collection path.",
   },
   {
@@ -113,7 +134,7 @@ const partners = [
     copy: "Insolvency practitioners and liquidators disposing of hardware lots that must be valued, collected and settled against a written offer.",
   },
   {
-    title: "Trade distributors",
+    title: "Trade Distributors",
     copy: "Wholesale distributors seeking a purchasing partner for surplus, aged or mixed-condition Apple and corporate laptop inventory.",
   },
 ];
@@ -157,65 +178,47 @@ export default function Home() {
       path="/"
     >
       <section className="hero" id="top">
+        <div className="hero-media" aria-hidden="true">
+          <img
+            src="/images/hero-macbook-row.jpg"
+            alt=""
+            width={1600}
+            height={900}
+          />
+        </div>
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">UK B2B Apple & electronics purchasing</p>
             <h1>
-              An established UK buyer for wholesale Apple and corporate
-              electronics stock.
+              Wholesale Apple and corporate electronics, bought with a written
+              offer.
             </h1>
             <p className="lede">
               Unlimited Trends Ltd purchases MacBooks, iPads, iMac and Mac mini,
               iPhones, Apple Watch and corporate laptops from ITAD companies,
-              corporate IT teams, liquidators and trade distributors. Stock is
-              assessed model by model, with a written offer before you commit.
+              corporate IT teams, liquidators and trade distributors.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#enquiry">
-                Submit a Stock List
+                Submit Stock List
               </a>
-              <a className="btn btn-secondary" href={`mailto:${COMPANY.email}`}>
-                Direct Trade Desk
+              <a className="btn btn-ghost" href={`mailto:${COMPANY.email}`}>
+                Trade Desk
               </a>
             </div>
           </div>
-          <aside className="hero-panel" aria-label="Company credentials">
-            <p className="panel-kicker">Registered company</p>
-            <h2>{COMPANY.legalName}</h2>
-            <dl>
-              <div>
-                <dt>Company No.</dt>
-                <dd>{COMPANY.companyNumber}</dd>
-              </div>
-              <div>
-                <dt>Jurisdiction</dt>
-                <dd>England & Wales</dd>
-              </div>
-              <div>
-                <dt>Office</dt>
-                <dd>{COMPANY.addressLine}</dd>
-              </div>
-              <div>
-                <dt>Trade desk</dt>
-                <dd>
-                  <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
-                </dd>
-              </div>
-            </dl>
-          </aside>
         </div>
-        <div
-          className="wrap facts-strip"
-          aria-label="Verifiable commercial facts"
-        >
-          <p>UK Ltd Co. {COMPANY.companyNumber}</p>
-          <p>Whitton, London</p>
-          <p>Written Model-by-Model Offers</p>
-          <p>BACS Settlement</p>
+        <div className="trust-strip" aria-label="Verifiable commercial facts">
+          <div className="wrap trust-strip-inner">
+            <p>Registered in England & Wales · Co. {COMPANY.companyNumber}</p>
+            <p>Office 23, Whitton, London</p>
+            <p>Written Model-by-Model Offers</p>
+            <p>Prompt BACS Settlement</p>
+          </div>
         </div>
       </section>
 
-      <section className="section" id="what-we-buy">
+      <section className="section section-light" id="what-we-buy">
         <div className="wrap">
           <div className="section-heading">
             <p className="eyebrow">What we buy</p>
@@ -226,116 +229,133 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="buying-matrix">
-            <div
-              className="category-tabs"
-              role="tablist"
-              aria-label="Hardware categories"
-            >
-              {categories.map((item, index) => (
-                <button
-                  key={item.id}
-                  role="tab"
-                  type="button"
-                  id={`tab-${item.id}`}
-                  aria-selected={activeCategory === index}
-                  aria-controls={`panel-${item.id}`}
-                  tabIndex={activeCategory === index ? 0 : -1}
-                  className={activeCategory === index ? "is-active" : ""}
-                  onClick={() => setActiveCategory(index)}
-                  onKeyDown={(event) => {
-                    if (
-                      event.key === "ArrowDown" ||
-                      event.key === "ArrowRight"
-                    ) {
-                      event.preventDefault();
-                      setActiveCategory((index + 1) % categories.length);
-                    }
-                    if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-                      event.preventDefault();
-                      setActiveCategory(
-                        (index - 1 + categories.length) % categories.length,
-                      );
-                    }
-                  }}
-                >
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <div
-              className="category-panel"
-              role="tabpanel"
-              id={`panel-${category.id}`}
-              aria-labelledby={`tab-${category.id}`}
-            >
-              <p className="eyebrow">{category.label}</p>
-              <h3>{category.title}</h3>
-              <p>{category.copy}</p>
-              <ul>
-                {category.points.map((point) => (
-                  <li key={point}>{point}</li>
+          <div className="buying-layout">
+            <figure className="buying-photo">
+              <img
+                src="/images/apple-lineup-stone.jpg"
+                alt="Studio arrangement of a MacBook, iPad, Mac mini and iPhone"
+                width={1200}
+                height={900}
+              />
+            </figure>
+            <div className="buying-matrix">
+              <div
+                className="category-tabs"
+                role="tablist"
+                aria-label="Hardware categories"
+              >
+                {categories.map((item, index) => (
+                  <button
+                    key={item.id}
+                    role="tab"
+                    type="button"
+                    id={`tab-${item.id}`}
+                    aria-selected={activeCategory === index}
+                    aria-controls={`panel-${item.id}`}
+                    tabIndex={activeCategory === index ? 0 : -1}
+                    className={activeCategory === index ? "is-active" : ""}
+                    onClick={() => setActiveCategory(index)}
+                    onKeyDown={(event) => {
+                      if (
+                        event.key === "ArrowDown" ||
+                        event.key === "ArrowRight"
+                      ) {
+                        event.preventDefault();
+                        setActiveCategory((index + 1) % categories.length);
+                      }
+                      if (
+                        event.key === "ArrowUp" ||
+                        event.key === "ArrowLeft"
+                      ) {
+                        event.preventDefault();
+                        setActiveCategory(
+                          (index - 1 + categories.length) % categories.length,
+                        );
+                      }
+                    }}
+                  >
+                    {item.label}
+                  </button>
                 ))}
-              </ul>
-              <a className="text-link" href="#enquiry">
-                Include this category in your stock list
-              </a>
+              </div>
+              <div
+                className="category-panel"
+                role="tabpanel"
+                id={`panel-${category.id}`}
+                aria-labelledby={`tab-${category.id}`}
+              >
+                <p className="eyebrow">{category.label}</p>
+                <h3>{category.title}</h3>
+                <p>{category.copy}</p>
+                <ul>
+                  {category.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <a className="text-link" href="#enquiry">
+                  Include this category in your stock list
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="policy-grid">
-            <article>
-              <h3>Accepted conditions</h3>
-              <p>
-                Working, used or graded stock at Grades A–D, untested units, and
-                faulty or BER devices. Mixed-condition batches are welcome when
-                the condition mix is described.
-              </p>
-            </article>
-            <article>
-              <h3>iCloud and MDM</h3>
+          <div className="condition-row" aria-label="Accepted conditions">
+            {conditions.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
+
+          <aside className="policy-callout">
+            <ShieldCheck size={22} />
+            <div>
+              <h3>iCloud and MDM policy</h3>
               <p>
                 Devices must be free of iCloud activation locks. Any MDM or
                 management locks should be disclosed upfront so they can be
                 reflected in the written offer.
               </p>
-            </article>
-            <article>
-              <h3>What to include</h3>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section section-dark" id="standards">
+        <div className="wrap standards-layout">
+          <div>
+            <div className="section-heading">
+              <p className="eyebrow">Commercial standards</p>
+              <h2>Why suppliers partner with Unlimited Trends Ltd.</h2>
               <p>
-                Model, specification, quantity, condition, lock status and
-                collection location. Serial numbers help where they are already
-                available.
+                The trading process is designed for professional sellers who
+                need a documented buyer, a clear offer and a controlled
+                handover.
               </p>
-            </article>
+            </div>
+            <div className="standards-grid">
+              {standards.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <article key={item.title}>
+                    <Icon size={20} />
+                    <h3>{item.title}</h3>
+                    <p>{item.copy}</p>
+                  </article>
+                );
+              })}
+            </div>
           </div>
+          <figure className="standards-photo">
+            <img
+              src="/images/studio-macbooks-dark.jpg"
+              alt="Space Black and silver MacBook Pros on dark architectural slate"
+              width={1200}
+              height={900}
+            />
+          </figure>
         </div>
       </section>
 
-      <section className="section section-alt" id="standards">
-        <div className="wrap">
-          <div className="section-heading">
-            <p className="eyebrow">Commercial standards</p>
-            <h2>Why suppliers partner with Unlimited Trends Ltd.</h2>
-            <p>
-              The trading process is designed for professional sellers who need
-              a documented buyer, a clear offer and a controlled handover.
-            </p>
-          </div>
-          <div className="standards-grid">
-            {standards.map((item, index) => (
-              <article key={item.title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{item.title}</h3>
-                <p>{item.copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="process">
+      <section className="section section-muted" id="process">
         <div className="wrap">
           <div className="section-heading">
             <p className="eyebrow">Wholesale process</p>
@@ -376,7 +396,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-alt" id="partners">
+      <section className="section section-light" id="partners">
         <div className="wrap">
           <div className="section-heading">
             <p className="eyebrow">Who we work with</p>
@@ -393,7 +413,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" id="faq">
+      <section className="section section-muted" id="faq">
         <div className="wrap faq-layout">
           <div className="section-heading">
             <p className="eyebrow">Supplier FAQ</p>
@@ -465,7 +485,7 @@ export default function Home() {
               </div>
               <div>
                 <dt>Office</dt>
-                <dd>{COMPANY.addressFull}</dd>
+                <dd>{COMPANY.addressLine}</dd>
               </div>
               <div>
                 <dt>Company</dt>
@@ -476,7 +496,7 @@ export default function Home() {
                 </dd>
               </div>
             </dl>
-            <a className="btn btn-secondary" href={`mailto:${COMPANY.email}`}>
+            <a className="btn btn-ghost" href={`mailto:${COMPANY.email}`}>
               Email the trade desk
             </a>
           </aside>
