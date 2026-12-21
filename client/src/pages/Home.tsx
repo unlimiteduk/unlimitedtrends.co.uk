@@ -182,8 +182,8 @@ export default function Home() {
           <img
             src="/images/hero-macbook-row.jpg"
             alt=""
-            width={1600}
-            height={900}
+            width={1800}
+            height={1013}
           />
         </div>
         <div className="wrap hero-grid">
@@ -233,9 +233,9 @@ export default function Home() {
             <figure className="buying-photo">
               <img
                 src="/images/apple-lineup-stone.jpg"
-                alt="Studio arrangement of a MacBook, iPad, Mac mini and iPhone"
-                width={1200}
-                height={900}
+                alt="Close-up of a genuine MacBook Pro aluminum lid"
+                width={1800}
+                height={1200}
               />
             </figure>
             <div className="buying-matrix">
@@ -347,9 +347,9 @@ export default function Home() {
           <figure className="standards-photo">
             <img
               src="/images/studio-macbooks-dark.jpg"
-              alt="Space Black and silver MacBook Pros on dark architectural slate"
-              width={1200}
-              height={900}
+              alt="Closed silver MacBook with the Apple logo facing up"
+              width={1800}
+              height={1200}
             />
           </figure>
         </div>
